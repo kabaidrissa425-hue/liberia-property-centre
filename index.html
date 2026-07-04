@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liberia Property Centre — Real Estate &amp; Property For Sale &amp; Rent in Liberia</title>
+<meta name="description" content="Find houses, apartments, land and commercial property for sale and rent across Liberia. Search listings in Monrovia, Paynesville, Sinkor, Congo Town and more.">
+<style>
+  :root {
+    --navy: #12334f;
+    --navy-dark: #0c2438;
+    --orange: #f07000;
+    --orange-dark: #d36200;
+    --text: #333333;
+    --muted: #6b7784;
+    --line: #e3e7ea;
+    --bg: #f4f6f8;
+    --white: #ffffff;
+    --green: #1e8e3e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 15px; }
+
+  /* ── Top bar ─────────────────────────── */
+  .topbar {
+    background: var(--navy-dark);
+    color: #b9c6d1;
+    font-size: 12px;
+  }
+  .topbar .container {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 32px;
+  }
+  .topbar a:hover { color: #fff; }
+  .topbar .right a { margin-left: 18px; }
+
+  /* ── Header / nav ────────────────────── */
+  header {
+    background: var(--navy);
+    color: #fff;
+  }
+  header .container {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo .mark {
+    width: 38px; height: 38px; border-radius: 4px;
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px; color: #fff;
+  }
+  .logo .name { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
+  .logo .name span { color: var(--orange); }
+  .logo small { display: block; font-size: 10px; font-weight: 400; color: #b9c6d1; letter-spacing: 1.4px; text-transform: uppercase; }
+  nav ul { display: flex; list-style: none; gap: 4px; align-items: center; }
+  nav a {
+    display: block; padding: 8px 13px; border-radius: 3px;
+    font-size: 13.5px; font-weight: 500; color: #dfe7ee;
+  }
+  nav a:hover, nav a.active { background: rgba(255,255,255,.12); color: #fff; }
+  .btn-post {
+    background: var(--orange); color: #fff !important; font-weight: 600;
+    padding: 9px 16px !important; border-radius: 3px;
+  }
+  .btn-post:hover { background: var(--orange-dark) !important; }
+
+  /* ── Hero ────────────────────────────── */
+  .hero {
+    background:
+      linear-gradient(rgba(10, 30, 48, 0.72), rgba(10, 30, 48, 0.72)),
+      repeating-linear-gradient(45deg, #1d4a70 0 40px, #16405f 40px 80px);
+    color: #fff;
+    padding: 64px 0 72px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .hero p { font-size: 16px; color: #cfdbe5; margin-bottom: 28px; }
+
+  .search-box { max-width: 860px; margin: 0 auto; text-align: left; }
+  .search-tabs { display: flex; }
+  .search-tabs button {
+    border: 0; cursor: pointer; padding: 11px 22px;
+    font-size: 13.5px; font-weight: 600;
+    background: rgba(255,255,255,.15); color: #e6edf3;
+    border-radius: 4px 4px 0 0; margin-right: 3px;
+  }
+  .search-tabs button.active { background: var(--orange); color: #fff; }
+  .search-form {
+    background: #fff; border-radius: 0 4px 4px 4px;
+    padding: 14px; display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .search-form input, .search-form select {
+    height: 44px; border: 1px solid var(--line); border-radius: 3px;
+    padding: 0 12px; font-size: 14px; color: var(--text); background: #fff;
+  }
+  .search-form input { flex: 2 1 220px; }
+  .search-form select { flex: 1 1 140px; }
+  .search-form .go {
+    flex: 0 0 130px; height: 44px; border: 0; border-radius: 3px;
+    background: var(--orange); color: #fff; font-size: 15px; font-weight: 700;
+    cursor: pointer;
+  }
+  .search-form .go:hover { background: var(--orange-dark); }
+  .hero .quick { margin-top: 16px; font-size: 12.5px; color: #b9c6d1; }
+  .hero .quick a { color: #fff; text-decoration: underline; margin: 0 6px; }
+
+  /* ── Sections ────────────────────────── */
+  section { padding: 44px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; }
+  .section-head h2 { font-size: 22px; color: var(--navy); font-weight: 700; }
+  .section-head a.more { color: var(--orange); font-weight: 600; font-size: 13.5px; }
+  .section-head a.more:hover { text-decoration: underline; }
+
+  /* ── Property cards ──────────────────── */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 4px;
+    overflow: hidden; transition: box-shadow .15s ease;
+  }
+  .card:hover { box-shadow: 0 6px 18px rgba(18, 51, 79, .14); }
+  .card .photo {
+    height: 185px; position: relative;
+    overflow: hidden;
+  }
+  .card .photo img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .25s ease;
+  }
+  .card:hover .photo img { transform: scale(1.04); }
+  .photo-1 { background: linear-gradient(135deg, #35597c, #6f93b5); }
+  .photo-2 { background: linear-gradient(135deg, #7c6035, #b59a6f); }
+  .photo-3 { background: linear-gradient(135deg, #3c7c62, #6fb598); }
+  .photo-4 { background: linear-gradient(135deg, #5e4a7d, #9484b3); }
+  .photo-5 { background: linear-gradient(135deg, #7c3f45, #b57c82); }
+  .photo-6 { background: linear-gradient(135deg, #2f6e80, #74a9b8); }
+  .tag {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--orange); color: #fff; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 2px; text-transform: uppercase; letter-spacing: .4px;
+  }
+  .tag.rent { background: var(--green); }
+  .card .body { padding: 14px 16px 16px; }
+  .price { color: var(--navy); font-size: 19px; font-weight: 800; }
+  .price span.period { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .card h3 { font-size: 15px; margin: 6px 0 2px; font-weight: 600; }
+  .card h3 a:hover { color: var(--orange); }
+  .loc { color: var(--muted); font-size: 12.5px; }
+  .meta {
+    display: flex; gap: 14px; margin-top: 12px; padding-top: 11px;
+    border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12.5px;
+  }
+  .meta b { color: var(--text); }
+
+  /* ── Locations ───────────────────────── */
+  .loc-strip { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .loc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 24px; }
+  .loc-grid a { color: var(--text); font-size: 13.5px; padding: 5px 0; }
+  .loc-grid a:hover { color: var(--orange); }
+  .loc-grid a small { color: var(--muted); }
+
+  /* ── Stats band ──────────────────────── */
+  .stats { background: var(--navy); color: #fff; padding: 34px 0; }
+  .stats .container { display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 20px; }
+  .stat .num { font-size: 28px; font-weight: 800; color: var(--orange); }
+  .stat .lbl { font-size: 13px; color: #b9c6d1; }
+
+  /* ── Footer ──────────────────────────── */
+  footer { background: var(--navy-dark); color: #9fb0be; font-size: 13px; }
+  footer .cols {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px;
+    padding: 42px 0 30px;
+  }
+  footer h4 { color: #fff; font-size: 14px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .6px; }
+  footer li { list-style: none; margin-bottom: 8px; }
+  footer a:hover { color: #fff; }
+  .copyright {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: 16px 0; text-align: center; font-size: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .loc-grid { grid-template-columns: 1fr 1fr; }
+    footer .cols { grid-template-columns: 1fr 1fr; }
+    nav ul li:not(:last-child) { display: none; }
+    .hero h1 { font-size: 24px; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .topbar .left { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="left">Liberia's home for property — buy, rent &amp; sell with confidence</div>
+    <div class="right">
+      <a href="#">Advertise</a>
+      <a href="#">Agent Directory</a>
+      <a href="#">Sign In</a>
+      <a href="#">Register</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="container">
+    <a class="logo" href="#">
+      <div class="mark">LP</div>
+      <div class="name">Liberia<span>Property</span>Centre
+        <small>Real estate &amp; homes</small>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">For Sale</a></li>
+        <li><a href="#">For Rent</a></li>
+        <li><a href="#">Short Let</a></li>
+        <li><a href="#">Land</a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#" class="btn-post">Post a Property</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <h1>Find Property For Sale &amp; Rent in Liberia</h1>
+    <p>Search houses, apartments, land and commercial property across Montserrado and beyond</p>
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="active" type="button">For Sale</button>
+        <button type="button">For Rent</button>
+        <button type="button">Short Let</button>
+        <button type="button">Land</button>
+      </div>
+      <form class="search-form" onsubmit="return false;">
+        <input type="text" placeholder="Enter a location, e.g. Sinkor, Monrovia" aria-label="Location">
+        <select aria-label="Property type">
+          <option>All Types</option>
+          <option>House</option>
+          <option>Apartment</option>
+          <option>Land</option>
+          <option>Commercial</option>
+        </select>
+        <select aria-label="Bedrooms">
+          <option>Beds</option>
+          <option>1+</option><option>2+</option><option>3+</option><option>4+</option>
+        </select>
+        <select aria-label="Maximum price">
+          <option>Max Price (USD)</option>
+          <option>$50,000</option>
+          <option>$100,000</option>
+          <option>$250,000</option>
+          <option>$500,000</option>
+          <option>$1,000,000+</option>
+        </select>
+        <button class="go" type="submit">Search</button>
+      </form>
+      <div class="quick">
+        Popular: <a href="#">Sinkor</a> <a href="#">Congo Town</a> <a href="#">Paynesville</a> <a href="#">Mamba Point</a> <a href="#">Brewerville</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <h2>Featured Properties</h2>
+      <a class="more" href="#">View all featured &rsaquo;</a>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="photo photo-1"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=60" alt="4 bedroom house exterior"><span class="tag">For Sale</span></div>
+        <div class="body">
+          <div class="price">$245,000</div>
+          <h3><a href="#">4 Bedroom House with Boys' Quarters</a></h3>
+          <div class="loc">Sinkor, Monrovia, Montserrado</div>
+          <div class="meta"><span><b>4</b> Beds</span><span><b>3</b> Baths</span><span><b>2</b> Parking</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo photo-2"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=60" alt="Serviced apartment interior"><span class="tag rent">For Rent</span></div>
+        <div class="body">
+          <div class="price">$1,200 <span class="period">/ month</span></div>
+          <h3><a href="#">2 Bedroom Serviced Apartment</a></h3>
+          <div class="loc">Mamba Point, Monrovia, Montserrado</div>
+          <div class="meta"><span><b>2</b> Beds</span><span><b>2</b> Baths</span><span><b>1</b> Parking</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo photo-3"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" alt="Beachfront land with palm trees"><span class="tag">For Sale</span></div>
+        <div class="body">
+          <div class="price">$85,000</div>
+          <h3><a href="#">2 Acres of Beachfront Land</a></h3>
+          <div class="loc">Marshall, Margibi</div>
+          <div class="meta"><span><b>2</b> Acres</span><span>Deeded</span><span>Beachfront</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo photo-4"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=60" alt="Bungalow with fenced yard"><span class="tag rent">For Rent</span></div>
+        <div class="body">
+          <div class="price">$650 <span class="period">/ month</span></div>
+          <h3><a href="#">3 Bedroom Bungalow, Fenced Compound</a></h3>
+          <div class="loc">Paynesville, Montserrado</div>
+          <div class="meta"><span><b>3</b> Beds</span><span><b>2</b> Baths</span><span><b>3</b> Parking</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo photo-5"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=60" alt="Commercial building facade"><span class="tag">For Sale</span></div>
+        <div class="body">
+          <div class="price">$480,000</div>
+          <h3><a href="#">Commercial Building on Tubman Boulevard</a></h3>
+          <div class="loc">Congo Town, Monrovia, Montserrado</div>
+          <div class="meta"><span><b>3</b> Floors</span><span><b>8</b> Units</span><span>Titled</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="photo photo-6"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=60" alt="Ocean-view studio apartment"><span class="tag rent">Short Let</span></div>
+        <div class="body">
+          <div class="price">$95 <span class="period">/ night</span></div>
+          <h3><a href="#">1 Bedroom Ocean-View Studio</a></h3>
+          <div class="loc">ELWA Beach Area, Paynesville</div>
+          <div class="meta"><span><b>1</b> Bed</span><span><b>1</b> Bath</span><span>Wi-Fi</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="loc-strip">
+  <div class="container">
+    <div class="section-head">
+      <h2>Browse by Location</h2>
+      <a class="more" href="#">All locations &rsaquo;</a>
+    </div>
+    <div class="loc-grid">
+      <a href="#">Sinkor <small>(184)</small></a>
+      <a href="#">Congo Town <small>(126)</small></a>
+      <a href="#">Paynesville <small>(203)</small></a>
+      <a href="#">Mamba Point <small>(58)</small></a>
+      <a href="#">Old Road <small>(91)</small></a>
+      <a href="#">Brewerville <small>(64)</small></a>
+      <a href="#">Gardnersville <small>(77)</small></a>
+      <a href="#">Duport Road <small>(45)</small></a>
+      <a href="#">Caldwell <small>(52)</small></a>
+      <a href="#">Johnsonville <small>(48)</small></a>
+      <a href="#">Barnersville <small>(56)</small></a>
+      <a href="#">Airfield, Sinkor <small>(39)</small></a>
+      <a href="#">72nd, Paynesville <small>(61)</small></a>
+      <a href="#">Thinkers Village <small>(34)</small></a>
+      <a href="#">Marshall, Margibi <small>(22)</small></a>
+      <a href="#">Boys Town, Margibi <small>(18)</small></a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container">
+    <div class="stat"><div class="num">1,160+</div><div class="lbl">Active Listings</div></div>
+    <div class="stat"><div class="num">240+</div><div class="lbl">Verified Agents</div></div>
+    <div class="stat"><div class="num">40+</div><div class="lbl">Communities Covered</div></div>
+    <div class="stat"><div class="num">USD</div><div class="lbl">All Prices in US Dollars</div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>Liberia Property Centre</h4>
+        <p>Liberia's property marketplace — helping you buy, sell, rent and let houses, apartments, land and commercial real estate across Montserrado, Margibi and beyond. All prices listed in US Dollars (USD).</p>
+      </div>
+      <div>
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="#">Property for Sale</a></li>
+          <li><a href="#">Property for Rent</a></li>
+          <li><a href="#">Short Lets</a></li>
+          <li><a href="#">Land for Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Terms &amp; Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Tubman Boulevard, Sinkor</li>
+          <li>Monrovia, Liberia</li>
+          <li><a href="mailto:info@liberiapropertycentre.com">info@liberiapropertycentre.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Liberia Property Centre. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Search tab switching
+  document.querySelectorAll('.search-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.search-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
